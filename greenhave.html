@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Green Haven</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+<!-- Sun Rays -->
+<div class="sun-rays"></div>
+
+<!-- Fog -->
+<div class="fog fog1"></div>
+<div class="fog fog2"></div>
+
+<!-- Fireflies -->
+<div class="firefly f1"></div>
+<div class="firefly f2"></div>
+<div class="firefly f3"></div>
+<div class="firefly f4"></div>
+<div class="firefly f5"></div>
+<div class="firefly f6"></div>
+
+<!-- Floating Leaves -->
+<div class="falling-leaves">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+<div class="background"></div>
+
+<div class="noise"></div>
+
+<header>
+
+<div class="logo">
+
+<img src="assets/logo.png">
+
+<div>
+
+<h2>GREEN HAVEN</h2>
+
+<span>Where every leaf holds a story.</span>
+
+</div>
+
+</div>
+
+<nav>
+
+<a href="#">Home</a>
+
+<a href="#">Characters</a>
+
+<a href="#">Gallery</a>
+
+<a href="#">Journal</a>
+
+<a href="#">About</a>
+
+</nav>
+
+<div class="music">
+
+♫
+
+</div>
+
+</header>
+
+
+
+<section class="hero">
+
+<div class="left-panel">
+
+<div class="small-title">
+
+❦ Welcome to
+
+</div>
+
+<h1>
+
+GREEN
+
+<span>HAVEN</span>
+
+</h1>
+
+<p class="description">
+
+Mỗi chiếc lá đều có câu chuyện riêng trong đó.
+
+</p>
+
+<a href="#" class="button">
+
+BƯỚC VÀO KHU VƯỜN
+
+</a>
+
+<div class="line"></div>
+
+<div class="story">
+
+<p>
+
+Có những câu chuyện không nằm trong sách.
+
+Chúng lặng lẽ lớn lên dưới những tán cây.
+
+Chỉ cần chạm vào một chiếc lá,
+
+bạn sẽ gặp được một linh hồn.
+
+</p>
+
+</div>
+
+</div>
+
+
+
+<div class="tree-area">
+
+<img src="assets/tree.png" class="tree">
+
+<a class="leaf leaf1" href="characters/an.html">An</a>
+
+<a class="leaf leaf2" href="characters/chau.html">Châu</a>
+
+<a class="leaf leaf3" href="characters/minh.html">Minh</a>
+
+<a class="leaf leaf4" href="characters/can.html">Cẩn</a>
+
+<a class="leaf leaf5" href="characters/phuc.html">Phúc</a>
+
+<a class="leaf leaf6" href="characters/trac.html">Trác</a>
+
+<a class="leaf leaf7" href="characters/uyen.html">Uyển</a>
+
+<a class="leaf leaf8" href="characters/ha.html">Hạ</a>
+
+<a class="leaf leaf9" href="characters/du.html">Du</a>
+
+<a class="leaf leaf10" href="characters/khai.html">Khải</a>
+
+<a class="leaf leaf11" href="characters/linh.html">Linh</a>
+
+<a class="leaf leaf12" href="characters/nguyen.html">Nguyên</a>
+
+</div>
+
+</section>
+
+<div class="scroll">
+
+SCROLL
+
+<div>
+
+↓
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
+/*========================
+
+GREEN HAVEN
+
+========================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Cormorant Garamond',serif;
+
+    overflow:hidden;
+
+    background:#d9d2bc;
+
+    color:#2b3327;
+
+}
+
+
+
+/*========================
+
+BACKGROUND
+
+========================*/
+
+.background{
+
+    position:fixed;
+
+    inset:0;
+
+    background:url("assets/background.webp");
+
+    background-size:cover;
+
+    background-position:center;
+
+    z-index:-5;
+
+}
+
+.background::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:linear-gradient(
+    90deg,
+    rgba(238,233,217,.86),
+    rgba(238,233,217,.25),
+    rgba(238,233,217,.1)
+    );
+
+}
+
+
+
+/* texture */
+
+.noise{
+
+position:fixed;
+
+inset:0;
+
+pointer-events:none;
+
+opacity:.08;
+
+background-image:url("assets/texture.webp");
+
+mix-blend-mode:multiply;
+
+z-index:-1;
+
+}
+
+
+
+/*========================
+
+HEADER
+
+========================*/
+
+header{
+
+position:absolute;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+padding:40px 80px;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+z-index:50;
+
+}
+
+.logo{
+
+display:flex;
+
+align-items:center;
+
+gap:16px;
+
+}
+
+.logo img{
+
+width:55px;
+
+}
+
+.logo h2{
+
+font-size:28px;
+
+letter-spacing:4px;
+
+font-family:'Cinzel',serif;
+
+font-weight:500;
+
+}
+
+.logo span{
+
+font-size:14px;
+
+opacity:.6;
+
+letter-spacing:2px;
+
+}
+
+
+
+nav{
+
+display:flex;
+
+gap:45px;
+
+}
+
+nav a{
+
+text-decoration:none;
+
+color:#354631;
+
+font-size:18px;
+
+transition:.35s;
+
+position:relative;
+
+}
+
+nav a::after{
+
+content:"";
+
+position:absolute;
+
+left:0;
+
+bottom:-6px;
+
+height:1px;
+
+width:0;
+
+background:#4c6a3d;
+
+transition:.35s;
+
+}
+
+nav a:hover{
+
+color:#6a8953;
+
+}
+
+nav a:hover::after{
+
+width:100%;
+
+}
+
+
+
+/*========================
+
+MUSIC
+
+========================*/
+
+.music{
+
+width:45px;
+
+height:45px;
+
+border-radius:50%;
+
+border:1px solid rgba(70,70,70,.15);
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+backdrop-filter:blur(8px);
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.music:hover{
+
+transform:rotate(90deg);
+
+background:white;
+
+}
+
+
+
+/*========================
+
+HERO
+
+========================*/
+
+.hero{
+
+width:100%;
+
+height:100vh;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:0 80px;
+
+}
+
+
+
+/*========================
+
+LEFT PANEL
+
+========================*/
+
+.left-panel{
+
+width:420px;
+
+z-index:10;
+
+}
+
+.small-title{
+
+font-size:18px;
+
+letter-spacing:5px;
+
+margin-bottom:25px;
+
+color:#6a775b;
+
+}
+
+.left-panel h1{
+
+font-size:92px;
+
+line-height:82px;
+
+font-family:'Cinzel',serif;
+
+font-weight:500;
+
+}
+
+.left-panel h1 span{
+
+display:block;
+
+margin-top:12px;
+
+}
+
+.description{
+
+margin-top:35px;
+
+font-size:26px;
+
+line-height:40px;
+
+font-style:italic;
+
+color:#58674b;
+
+}
+
+.button{
+
+margin-top:45px;
+
+display:inline-block;
+
+padding:18px 42px;
+
+border:1px solid #627951;
+
+border-radius:50px;
+
+text-decoration:none;
+
+color:#3b5233;
+
+font-size:18px;
+
+letter-spacing:3px;
+
+transition:.35s;
+
+}
+
+.button:hover{
+
+background:#6f8d5f;
+
+color:white;
+
+box-shadow:0 10px 40px rgba(85,120,80,.25);
+
+}
+
+.line{
+
+width:120px;
+
+height:1px;
+
+background:#6d7d62;
+
+margin:45px 0;
+
+}
+
+.story{
+
+font-size:20px;
+
+line-height:38px;
+
+opacity:.75;
+
+}
+/*======================================
+
+TREE
+
+======================================*/
+
+.tree-area{
+
+    position:absolute;
+
+    right:2%;
+
+    bottom:0;
+
+    width:58%;
+
+    height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:flex-end;
+
+}
+
+.tree{
+
+    position:absolute;
+
+    bottom:0;
+
+    height:94vh;
+
+    user-select:none;
+    pointer-events:none;
+
+    filter:
+
+    drop-shadow(0 35px 45px rgba(0,0,0,.18))
+
+    drop-shadow(0 0 45px rgba(255,255,255,.18));
+
+    animation:treeFloat 6s ease-in-out infinite;
+
+}
+
+@keyframes treeFloat{
+
+0%{
+
+transform:translateY(0px);
+
+}
+
+50%{
+
+transform:translateY(-6px);
+
+}
+
+100%{
+
+transform:translateY(0);
+
+}
+
+}
+
+
+/*======================================
+
+LEAF
+
+======================================*/
+
+.leaf{
+
+position:absolute;
+
+width:72px;
+
+height:46px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+text-decoration:none;
+
+font-size:15px;
+
+font-weight:600;
+
+color:#fff;
+
+background:#6E8C57;
+
+border-radius:0 90% 0 90%;
+
+transform:rotate(-38deg);
+
+transition:.35s;
+
+cursor:pointer;
+
+box-shadow:
+
+0 10px 25px rgba(0,0,0,.18),
+
+inset 0 0 10px rgba(255,255,255,.15);
+
+}
+
+.leaf span{
+
+transform:rotate(38deg);
+
+}
+
+.leaf:hover{
+
+transform:
+
+rotate(-38deg)
+
+scale(1.18);
+
+background:#8CB06A;
+
+box-shadow:
+
+0 0 25px rgba(164,210,116,.75),
+
+0 15px 30px rgba(0,0,0,.2);
+
+}
+
+
+/*======================================
+
+LEAF POSITIONS
+
+======================================*/
+
+.leaf1{
+
+top:16%;
+left:44%;
+
+}
+
+.leaf2{
+
+top:22%;
+left:35%;
+
+}
+
+.leaf3{
+
+top:25%;
+left:55%;
+
+}
+
+.leaf4{
+
+top:34%;
+left:28%;
+
+}
+
+.leaf5{
+
+top:37%;
+left:46%;
+
+}
+
+.leaf6{
+
+top:36%;
+left:63%;
+
+}
+
+.leaf7{
+
+top:47%;
+left:31%;
+
+}
+
+.leaf8{
+
+top:48%;
+left:57%;
+
+}
+
+.leaf9{
+
+top:57%;
+left:39%;
+
+}
+
+.leaf10{
+
+top:58%;
+left:54%;
+
+}
+
+.leaf11{
+
+top:66%;
+left:45%;
+
+}
+
+.leaf12{
+
+top:71%;
+left:58%;
+
+}
+
+
+/*======================================
+
+LEAF ANIMATION
+
+======================================*/
+
+.leaf{
+
+animation:leafMove 4s ease-in-out infinite;
+
+}
+
+.leaf:nth-child(2){
+
+animation-delay:.4s;
+
+}
+
+.leaf:nth-child(3){
+
+animation-delay:1s;
+
+}
+
+.leaf:nth-child(4){
+
+animation-delay:1.6s;
+
+}
+
+@keyframes leafMove{
+
+0%{
+
+transform:rotate(-38deg);
+
+}
+
+25%{
+
+transform:
+
+rotate(-35deg)
+
+translateY(-2px);
+
+}
+
+50%{
+
+transform:
+
+rotate(-41deg)
+
+translateY(1px);
+
+}
+
+75%{
+
+transform:
+
+rotate(-36deg);
+
+}
+
+100%{
+
+transform:rotate(-38deg);
+
+}
+
+}
+
+
+/*======================================
+
+LIGHT
+
+======================================*/
+
+.hero::before{
+
+content:"";
+
+position:absolute;
+
+top:-200px;
+
+right:120px;
+
+width:900px;
+
+height:900px;
+
+background:
+
+radial-gradient(
+
+circle,
+
+rgba(255,255,230,.55),
+
+transparent 72%
+
+);
+
+filter:blur(40px);
+
+pointer-events:none;
+
+z-index:1;
+
+}
+
+.hero::after{
+
+content:"";
+
+position:absolute;
+
+left:0;
+
+top:0;
+
+width:100%;
+
+height:100%;
+
+background:
+
+linear-gradient(
+
+120deg,
+
+rgba(255,255,255,.22),
+
+transparent 40%
+
+);
+
+pointer-events:none;
+
+}
+
+
+/*======================================
+
+FOG
+
+======================================*/
+
+.fog{
+
+position:absolute;
+
+bottom:0;
+
+left:0;
+
+width:100%;
+
+height:180px;
+
+background:
+
+linear-gradient(
+
+to top,
+
+rgba(233,230,214,.95),
+
+transparent
+
+);
+
+filter:blur(12px);
+
+}
+
+
+/*======================================
+
+FIREFLIES
+
+======================================*/
+
+.firefly{
+
+position:absolute;
+
+width:6px;
+
+height:6px;
+
+border-radius:50%;
+
+background:#FFF9B2;
+
+box-shadow:
+
+0 0 15px #FFF4AA,
+
+0 0 30px #FFF7D1;
+
+animation:fly 8s linear infinite;
+
+}
+
+@keyframes fly{
+
+0%{
+
+transform:
+
+translateY(0)
+
+translateX(0);
+
+opacity:0;
+
+}
+
+15%{
+
+opacity:1;
+
+}
+
+50%{
+
+transform:
+
+translateY(-120px)
+
+translateX(40px);
+
+}
+
+100%{
+
+transform:
+
+translateY(-260px)
+
+translateX(-30px);
+
+opacity:0;
+
+}
+
+}
+/*==============================
+
+SUN RAYS
+
+==============================*/
+
+.sun-rays{
+
+position:absolute;
+
+right:0;
+
+top:0;
+
+width:100%;
+
+height:100%;
+
+pointer-events:none;
+
+background:
+
+radial-gradient(circle at 78% 18%,
+
+rgba(255,255,220,.45),
+
+transparent 42%);
+
+mix-blend-mode:screen;
+
+animation:sunMove 12s ease-in-out infinite;
+
+}
+
+@keyframes sunMove{
+
+0%{
+
+transform:translateX(0);
+
+opacity:.75;
+
+}
+
+50%{
+
+transform:translateX(-30px);
+
+opacity:1;
+
+}
+
+100%{
+
+transform:translateX(0);
+
+opacity:.75;
+
+}
+
+}
+
+
+
+/*==============================
+
+FOG
+
+==============================*/
+
+.fog{
+
+position:absolute;
+
+bottom:-40px;
+
+width:160%;
+
+height:220px;
+
+filter:blur(40px);
+
+pointer-events:none;
+
+}
+
+.fog1{
+
+background:rgba(255,255,255,.35);
+
+animation:fog1 28s linear infinite;
+
+}
+
+.fog2{
+
+background:rgba(236,238,220,.28);
+
+animation:fog2 40s linear infinite;
+
+}
+
+@keyframes fog1{
+
+from{
+
+transform:translateX(-200px);
+
+}
+
+to{
+
+transform:translateX(200px);
+
+}
+
+}
+
+@keyframes fog2{
+
+from{
+
+transform:translateX(180px);
+
+}
+
+to{
+
+transform:translateX(-180px);
+
+}
+
+}
+
+
+
+/*==============================
+
+FIREFLIES
+
+==============================*/
+
+.firefly{
+
+position:absolute;
+
+width:7px;
+
+height:7px;
+
+border-radius:50%;
+
+background:#fff6aa;
+
+box-shadow:
+
+0 0 18px #fff7b0,
+
+0 0 35px #fff9cf;
+
+}
+
+.f1{left:68%;bottom:12%;animation:fly1 12s infinite;}
+.f2{left:55%;bottom:18%;animation:fly2 10s infinite;}
+.f3{left:75%;bottom:10%;animation:fly3 11s infinite;}
+.f4{left:63%;bottom:28%;animation:fly4 9s infinite;}
+.f5{left:47%;bottom:15%;animation:fly5 13s infinite;}
+.f6{left:82%;bottom:20%;animation:fly6 15s infinite;}
+
+@keyframes fly1{
+
+0%{transform:translate(0,0);opacity:0;}
+20%{opacity:1;}
+100%{transform:translate(-40px,-240px);opacity:0;}
+
+}
+
+@keyframes fly2{
+
+0%{transform:translate(0,0);}
+100%{transform:translate(60px,-220px);}
+
+}
+
+@keyframes fly3{
+
+0%{transform:translate(0,0);}
+100%{transform:translate(-20px,-300px);}
+
+}
+
+@keyframes fly4{
+
+0%{transform:translate(0,0);}
+100%{transform:translate(40px,-200px);}
+
+}
+
+@keyframes fly5{
+
+0%{transform:translate(0,0);}
+100%{transform:translate(-55px,-250px);}
+
+}
+
+@keyframes fly6{
+
+0%{transform:translate(0,0);}
+100%{transform:translate(20px,-280px);}
+
+}
+
+
+
+/*==============================
+
+FALLING LEAVES
+
+==============================*/
+
+.falling-leaves span{
+
+position:absolute;
+
+top:-50px;
+
+width:18px;
+
+height:12px;
+
+background:#87a46b;
+
+border-radius:0 100% 0 100%;
+
+opacity:.7;
+
+}
+
+.falling-leaves span:nth-child(1){
+
+left:60%;
+
+animation:fall 12s linear infinite;
+
+}
+
+.falling-leaves span:nth-child(2){
+
+left:74%;
+
+animation:fall 16s linear infinite;
+
+animation-delay:2s;
+
+}
+
+.falling-leaves span:nth-child(3){
+
+left:82%;
+
+animation:fall 18s linear infinite;
+
+animation-delay:5s;
+
+}
+
+.falling-leaves span:nth-child(4){
+
+left:53%;
+
+animation:fall 13s linear infinite;
+
+animation-delay:1s;
+
+}
+
+.falling-leaves span:nth-child(5){
+
+left:69%;
+
+animation:fall 20s linear infinite;
+
+animation-delay:8s;
+
+}
+
+@keyframes fall{
+
+0%{
+
+transform:
+
+translateY(-50px)
+
+rotate(0deg);
+
+}
+
+50%{
+
+transform:
+
+translate(-35px,420px)
+
+rotate(180deg);
+
+}
+
+100%{
+
+transform:
+
+translate(60px,920px)
+
+rotate(360deg);
+
+opacity:0;
+
+}
+
+}
+
+
+
+/*==============================
+
+SCROLL
+
+==============================*/
+
+.scroll{
+
+position:absolute;
+
+bottom:40px;
+
+left:50%;
+
+transform:translateX(-50%);
+
+letter-spacing:5px;
+
+font-size:13px;
+
+opacity:.7;
+
+animation:bounce 2s infinite;
+
+}
+
+.scroll div{
+
+font-size:28px;
+
+margin-top:8px;
+
+text-align:center;
+
+}
+
+@keyframes bounce{
+
+50%{
+
+transform:
+
+translateX(-50%)
+
+translateY(8px);
+
+}
+
+}
+/*=========================================
+GREEN HAVEN
+=========================================*/
+
+const tree = document.querySelector(".tree");
+
+const hero = document.querySelector(".hero");
+
+const leaves = document.querySelectorAll(".leaf");
+
+const rays = document.querySelector(".sun-rays");
+
+const fog = document.querySelectorAll(".fog");
+
+
+
+/*=========================================
+PARALLAX
+=========================================*/
+
+hero.addEventListener("mousemove",(e)=>{
+
+const x = e.clientX / window.innerWidth;
+
+const y = e.clientY / window.innerHeight;
+
+tree.style.transform=
+`
+translate(${(x-.5)*40}px,${(y-.5)*25}px)
+scale(1.02)
+`;
+
+rays.style.transform=
+`
+translate(${(x-.5)*60}px,${(y-.5)*30}px)
+`;
+
+fog.forEach((f,index)=>{
+
+f.style.transform=
+`
+translateX(${(x-.5)*(25+index*20)}px)
+`;
+
+});
+
+leaves.forEach((leaf,i)=>{
+
+const r=(x-.5)*8+(i%3);
+
+leaf.style.rotate=`${-38+r}deg`;
+
+});
+
+});
+
+
+
+/*=========================================
+RETURN
+=========================================*/
+
+hero.addEventListener("mouseleave",()=>{
+
+tree.style.transform="translate(0,0) scale(1)";
+
+rays.style.transform="translate(0,0)";
+
+fog.forEach(f=>{
+
+f.style.transform="translateX(0)";
+
+});
+
+leaves.forEach(leaf=>{
+
+leaf.style.rotate="-38deg";
+
+});
+
+});
+
+
+
+/*=========================================
+LEAF GLOW
+=========================================*/
+
+leaves.forEach(leaf=>{
+
+leaf.addEventListener("mouseenter",()=>{
+
+leaf.style.boxShadow=`
+
+0 0 30px rgba(175,220,120,.9),
+
+0 0 60px rgba(175,220,120,.5)
+
+`;
+
+});
+
+leaf.addEventListener("mouseleave",()=>{
+
+leaf.style.boxShadow=`
+
+0 10px 25px rgba(0,0,0,.18)
+
+`;
+
+});
+
+});
+
+
+
+/*=========================================
+OPEN ANIMATION
+=========================================*/
+
+window.onload=()=>{
+
+document.body.animate(
+
+[
+{
+opacity:0,
+filter:"blur(8px)"
+},
+
+{
+opacity:1,
+filter:"blur(0px)"
+}
+
+],
+
+{
+
+duration:1800,
+
+fill:"forwards",
+
+easing:"ease"
+
+}
+
+);
+
+};
+
+
+
+/*=========================================
+CURSOR LIGHT
+=========================================*/
+
+const light=document.createElement("div");
+
+light.className="cursor-light";
+
+document.body.appendChild(light);
+
+window.addEventListener("mousemove",(e)=>{
+
+light.style.left=e.clientX+"px";
+
+light.style.top=e.clientY+"px";
+
+});
+
+
+
+/*=========================================
+BUTTON
+=========================================*/
+
+const btn=document.querySelector(".button");
+
+btn.addEventListener("mouseenter",()=>{
+
+btn.style.transform="translateY(-4px)";
+
+});
+
+btn.addEventListener("mouseleave",()=>{
+
+btn.style.transform="translateY(0px)";
+
+});
+
+
+
+/*=========================================
+SMOOTH OPEN
+=========================================*/
+
+document.querySelectorAll("a").forEach(link=>{
+
+link.addEventListener("click",(e)=>{
+
+const href=link.getAttribute("href");
+
+if(
+href &&
+href!="#" &&
+!href.startsWith("http")
+){
+
+e.preventDefault();
+
+document.body.style.opacity="0";
+
+document.body.style.transition=".8s";
+
+setTimeout(()=>{
+
+location.href=href;
+
+},800);
+
+}
+
+});
+
+});
+
+
+
+/*=========================================
+FIREFLIES RANDOM
+=========================================*/
+
+setInterval(()=>{
+
+document.querySelectorAll(".firefly").forEach(f=>{
+
+const x=Math.random()*30-15;
+
+const y=Math.random()*20-10;
+
+f.style.transform=
+
+`translate(${x}px,${y}px)`;
+
+});
+
+},2500);
